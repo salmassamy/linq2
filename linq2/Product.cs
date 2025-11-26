@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace linq2
+{
+   public class Product
+    {
+        public int ProductID { get; set; }
+        public string? ProductName { get; set; }
+        public string? Category { get; set; }
+        public decimal? UnitPrice { get; set; }
+        public int UnitsInStock { get; set; }
+        public override bool Equals(object? obj)
+        {
+            return obj is Product product &&
+                   ProductID == product.ProductID &&
+                   ProductName == product.ProductName &&
+                   Category == product.Category &&
+                   UnitPrice == product.UnitPrice &&
+                   UnitsInStock == product.UnitsInStock;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(ProductID, ProductName, Category, UnitPrice, UnitsInStock);
+        }
+
+        public override string ToString()
+            => $"ProductID:{ProductID},ProductName:{ProductName},Category{Category},UnitPrice:{UnitPrice},UnitsInStock:{UnitsInStock}";
+
+
+
+    }
+
+    class Product02 : Product
+    {
+        public int SerialNumber { get; set; }
+    
+    }
+}
